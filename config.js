@@ -1,1 +1,1 @@
-const CONFIG = { whatsapp: "5565981304394" }; // Exemplo: 5565999999999 (apenas números)
+const CONFIG = { whatsapp: '556581304394', timezone: 'America/Cuiaba', openHour: 17, closeHour: 23, couponPercent: null };

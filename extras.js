@@ -1,0 +1,7 @@
+function isStoreOpen(){const h=Number(new Intl.DateTimeFormat('en-GB',{timeZone:CONFIG.timezone,hour:'2-digit',hourCycle:'h23'}).format(new Date()));return h>=CONFIG.openHour&&h<CONFIG.closeHour}
+function updateStatus(){const open=isStoreOpen(), b=$('storeStatus');b.textContent=(open?'● Loja aberta':'● Loja fechada')+' · 17h–23h';b.classList.toggle('open',open);$('send').disabled=!cart.length||!open;$('send').textContent=open?'Enviar pedido pelo WhatsApp':'Loja fechada • abre às 17h'}
+$('storeStatus').onclick=()=>{const h=$('hours');h.hidden=!h.hidden;$('storeStatus').setAttribute('aria-expanded',String(!h.hidden))};
+updateStatus();setInterval(updateStatus,15000);
+$('loyalty').onclick=()=>location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Olá! Gostaria de consultar minhas compras confirmadas no Clube do Império e saber se tenho direito ao cupom.');
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else alert('No Android: menu ⋮ do navegador → Adicionar à tela inicial ou Instalar app. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.');};window.addEventListener('appinstalled',()=>{$('installPanel').hidden=true});if(matchMedia('(display-mode: standalone)').matches)$('installPanel').hidden=true;
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
