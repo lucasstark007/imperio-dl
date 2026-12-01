@@ -1,7 +1,0 @@
-IMPÉRIO DL PREMIUM
-1. Abra index.html para testar.
-2. Edite config.js e informe o WhatsApp com 55 + DDD + número.
-3. Envie todo o conteúdo desta pasta para a raiz do repositório público no GitHub. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Para trocar imagens, mantenha os nomes e extensão WebP nas pastas imagens.
-5. Altere os preços em produtos.js. Os dois preços dos gregos estão como Opção 1 e 2, pois os tamanhos não estavam identificados. Taxa de entrega a combinar.
-As imagens promocionais são ilustrativas; revise bebidas e quantidades dos combos antes de divulgar.
